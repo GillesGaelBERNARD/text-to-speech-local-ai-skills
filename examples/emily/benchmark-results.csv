@@ -1,0 +1,7 @@
+test,engine,wall_seconds,audio_seconds,notes
+neutral,pocket,13.67,12.05,Same prompt
+neutral,chatterbox,50.72,12.94,Same prompt
+expressive,pocket,22.91,17.09,Punctuation and wording only
+expressive,chatterbox,69.39,19.97,Includes gasp chuckle and laugh tags
+long,pocket,40.05,41.06,Long-form continuity
+long,chatterbox,80.75,39.29,Long-form continuity

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local model and voice state files
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# Secrets and local configuration
+.env
+.env.*
+*.token
+*credentials*
+
+# Generated audio outside the curated example pack
+outputs/
+work/
+_work/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

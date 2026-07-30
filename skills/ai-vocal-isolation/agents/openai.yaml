@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Vocal Isolation"
+  short_description: "Extract vocals locally with Hybrid Demucs"
+  default_prompt: "Use $ai-vocal-isolation to extract a clean vocal stem from this local audio file."

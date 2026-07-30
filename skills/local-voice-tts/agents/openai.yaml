@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Voice TTS"
+  short_description: "Create fully local cloned-voice audio"
+  default_prompt: "Use $local-voice-tts to synthesize this text locally with a voice reference I have permission to use."
