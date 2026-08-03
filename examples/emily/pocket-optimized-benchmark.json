@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "backend": "optimized-native",
+  "conditions": {
+    "os": "Windows 11",
+    "cpu": "AMD Ryzen 9 5900HS (8C/16T)",
+    "gpu": "NVIDIA RTX 3050 Ti Laptop 4 GB (unused by Pocket)",
+    "ram": "32 GB",
+    "isolation": "fresh process per case; no resident TTS between cases",
+    "seed": 593,
+    "lsd_steps": 2
+  },
+  "runs": [
+    {
+      "case": "neutral",
+      "complexity": "neutral identity",
+      "backend": "optimized-native",
+      "prompt": "examples/emily/prompts/neutral.txt",
+      "output": "examples\\emily\\benchmarks\\neutral_pocket_optimized.mp3",
+      "pre_idle_seconds": 0.8342746000016632,
+      "idle_system_cpu_percent": 13.1,
+      "wall_seconds": 3.607255700000678,
+      "file_bytes": 162646,
+      "cold_realtime_x": 3.9392827073493373,
+      "audio": {
+        "audio_seconds": 14.21,
+        "sample_rate": 24000,
+        "peak": 0.6933958530426025,
+        "rms": 0.07494823634624481,
+        "clipped_percent": 0.0,
+        "finite": true
+      },
+      "resources": {
+        "samples": 30,
+        "system_cpu_avg_percent": 55.44666666666667,
+        "system_cpu_max_percent": 87.0,
+        "process_tree_cpu_avg_percent": 604.8333333333334,
+        "process_tree_cpu_max_percent": 1237.5,
+        "process_tree_peak_rss_mb": 305.484375,
+        "first_output_bytes_seconds": null
+      },
+      "stdout": "POCKET_NATIVE_METRICS_JSON:{\"audio_seconds\": 14.21, \"engine\": \"PocketTTS.cpp ONNX INT8\", \"file_bytes\": 162646, \"full_delivery_seconds\": 3.4223407999998017, \"lsd_steps\": 2, \"output\": \"<repo>\\\\examples\\\\emily\\\\benchmarks\\\\neutral_pocket_optimized.mp3\", \"seed\": 593, \"threads\": 8}\nSUCCESS: <repo>\\examples\\emily\\benchmarks\\neutral_pocket_optimized.mp3\n",
+      "stderr": "",
+      "processes_after": []
+    },
+    {
+      "case": "expressive",
+      "complexity": "expressive wording and punctuation",
+      "backend": "optimized-native",
+      "prompt": "examples/emily/prompts/expressive_pocket.txt",
+      "output": "examples\\emily\\benchmarks\\expressive_pocket_optimized.mp3",
+      "pre_idle_seconds": 0.8147677999986627,
+      "idle_system_cpu_percent": 18.0,
+      "wall_seconds": 4.865527199999633,
+      "file_bytes": 237646,
+      "cold_realtime_x": 4.342797631467684,
+      "audio": {
+        "audio_seconds": 21.13,
+        "sample_rate": 24000,
+        "peak": 0.7510915994644165,
+        "rms": 0.07914111763238907,
+        "clipped_percent": 0.0,
+        "finite": true
+      },
+      "resources": {
+        "samples": 41,
+        "system_cpu_avg_percent": 54.400000000000006,
+        "system_cpu_max_percent": 86.8,
+        "process_tree_cpu_avg_percent": 631.1487804878049,
+        "process_tree_cpu_max_percent": 1247.1,
+        "process_tree_peak_rss_mb": 315.5390625,
+        "first_output_bytes_seconds": null
+      },
+      "stdout": "POCKET_NATIVE_METRICS_JSON:{\"audio_seconds\": 21.13, \"engine\": \"PocketTTS.cpp ONNX INT8\", \"file_bytes\": 237646, \"full_delivery_seconds\": 4.6804359999987355, \"lsd_steps\": 2, \"output\": \"<repo>\\\\examples\\\\emily\\\\benchmarks\\\\expressive_pocket_optimized.mp3\", \"seed\": 593, \"threads\": 8}\nSUCCESS: <repo>\\examples\\emily\\benchmarks\\expressive_pocket_optimized.mp3\n",
+      "stderr": "",
+      "processes_after": []
+    },
+    {
+      "case": "long",
+      "complexity": "long-form continuity",
+      "backend": "optimized-native",
+      "prompt": "examples/emily/prompts/long.txt",
+      "output": "examples\\emily\\benchmarks\\long_pocket_optimized.mp3",
+      "pre_idle_seconds": 0.8190144000000146,
+      "idle_system_cpu_percent": 29.6,
+      "wall_seconds": 8.351809799998591,
+      "file_bytes": 478990,
+      "cold_realtime_x": 4.95700943764392,
+      "audio": {
+        "audio_seconds": 41.4,
+        "sample_rate": 24000,
+        "peak": 0.742275595664978,
+        "rms": 0.08517441898584366,
+        "clipped_percent": 0.0,
+        "finite": true
+      },
+      "resources": {
+        "samples": 70,
+        "system_cpu_avg_percent": 60.440000000000005,
+        "system_cpu_max_percent": 92.0,
+        "process_tree_cpu_avg_percent": 714.6328571428572,
+        "process_tree_cpu_max_percent": 1261.5,
+        "process_tree_peak_rss_mb": 319.8671875,
+        "first_output_bytes_seconds": 8.351719900001626
+      },
+      "stdout": "POCKET_NATIVE_METRICS_JSON:{\"audio_seconds\": 41.4, \"engine\": \"PocketTTS.cpp ONNX INT8\", \"file_bytes\": 478990, \"full_delivery_seconds\": 8.155515700000251, \"lsd_steps\": 2, \"output\": \"<repo>\\\\examples\\\\emily\\\\benchmarks\\\\long_pocket_optimized.mp3\", \"seed\": 593, \"threads\": 8}\nSUCCESS: <repo>\\examples\\emily\\benchmarks\\long_pocket_optimized.mp3\n",
+      "stderr": "",
+      "processes_after": []
+    }
+  ],
+  "aggregate": {
+    "tasks": 3,
+    "total_wall_seconds": 16.824592699998902,
+    "total_audio_seconds": 76.74,
+    "cold_realtime_x": 4.561180253713066,
+    "peak_rss_mb": 319.8671875,
+    "total_file_bytes": 879282
+  }
+}

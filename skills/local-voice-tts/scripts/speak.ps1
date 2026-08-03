@@ -1,4 +1,4 @@
-$engine = 'pocket'
+$engine = 'chatterbox'
 for ($index = 0; $index -lt $args.Count; $index++) {
     if ($args[$index] -eq '--engine' -and $index + 1 -lt $args.Count) {
         $engine = $args[$index + 1].ToLowerInvariant()
@@ -13,17 +13,17 @@ for ($index = 0; $index -lt $args.Count; $index++) {
 switch ($engine) {
     'pocket' {
         $runtimePython = Join-Path $env:USERPROFILE '.codex\runtimes\local-voice-tts\pocket\.venv\Scripts\python.exe'
+        $scriptPath = Join-Path $PSScriptRoot 'pocket_native.py'
     }
     'chatterbox' {
-        $runtimePython = Join-Path $env:USERPROFILE '.codex\runtimes\local-voice-tts\chatterbox\.venv\Scripts\python.exe'
+        $runtimePython = Join-Path $env:USERPROFILE '.codex\runtimes\chatterbox-turbo\.venv\Scripts\python.exe'
+        $scriptPath = Join-Path $PSScriptRoot 'speak.py'
     }
     default {
         Write-Error "Unknown engine '$engine'. Choose pocket or chatterbox."
         exit 1
     }
 }
-
-$scriptPath = Join-Path $PSScriptRoot 'speak.py'
 
 if (-not (Test-Path -LiteralPath $runtimePython -PathType Leaf)) {
     Write-Error "$engine runtime not found. Run '$PSScriptRoot\setup.ps1' -Engine $engine first."

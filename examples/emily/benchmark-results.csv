@@ -1,7 +1,16 @@
-test,engine,wall_seconds,audio_seconds,notes
-neutral,pocket,13.67,12.05,Same prompt
-neutral,chatterbox,50.72,12.94,Same prompt
-expressive,pocket,22.91,17.09,Punctuation and wording only
-expressive,chatterbox,69.39,19.97,Includes gasp chuckle and laugh tags
-long,pocket,40.05,41.06,Long-form continuity
-long,chatterbox,80.75,39.29,Long-form continuity
+test,engine,implementation,wall_seconds,audio_seconds,cold_realtime_x,peak_vram_mb,file_bytes,notes
+neutral,pocket,previous CPU,13.67,12.05,0.882,,241484,Same prompt
+neutral,pocket,fresh Python FP32 rerun,11.405,12.00,1.052,,241484,Fresh process and Emily state
+neutral,pocket,optimized native ONNX INT8,3.607,14.21,3.939,,162646,Fresh process 305 MB peak RAM
+neutral,chatterbox,previous PyTorch FP32,50.72,12.94,0.255,,259244,Fresh model process
+neutral,chatterbox,optimized native Q8,8.710,12.32,1.414,1572,138203,Fresh model process
+expressive,pocket,previous CPU,22.91,17.09,0.746,,342284,Punctuation and wording only
+expressive,pocket,fresh Python FP32 rerun,13.079,17.04,1.303,,342284,Fresh process and Emily state
+expressive,pocket,optimized native ONNX INT8,4.866,21.13,4.343,,237646,Fresh process 316 MB peak RAM
+expressive,chatterbox,previous PyTorch FP32,69.39,19.97,0.288,,399884,Includes gasp chuckle and laugh tags
+expressive,chatterbox,optimized native Q8,13.405,20.64,1.540,1584,224459,Includes gasp chuckle and laugh tags
+long,pocket,previous CPU,40.05,41.06,1.025,,821804,Long-form continuity
+long,pocket,fresh Python FP32 rerun,22.811,41.00,1.797,,821804,Fresh process and Emily state
+long,pocket,optimized native ONNX INT8,8.352,41.40,4.957,,478990,Fresh process 320 MB peak RAM
+long,chatterbox,previous PyTorch FP32,80.75,39.29,0.487,,786284,Fresh process with one model for the full task
+long,chatterbox,optimized native Q8,24.645,42.36,1.719,1594,468011,Fresh process with one model for the full task

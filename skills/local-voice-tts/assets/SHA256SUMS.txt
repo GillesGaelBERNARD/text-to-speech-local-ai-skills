@@ -1,0 +1,2 @@
+56f6d044aee7ac7af184c24d56a6e5d9a9052f9d0907f843bbdd733d7f05882a  emily_chatterbox_voice.gguf
+280239373740e441ce227c0c87e0dd23c4f0c1c8eef18b675754c090236b74d2  emily_pocket_reference.mp3

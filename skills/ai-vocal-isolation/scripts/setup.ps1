@@ -70,10 +70,10 @@ import torchaudio
 
 bundle = torchaudio.pipelines.HDEMUCS_HIGH_MUSDB
 bundle.get_model()
-checkpoint = Path(torch.hub.get_dir()) / "torchaudio" / bundle._model_path
+checkpoint = Path(torch.hub.get_dir()) / 'torchaudio' / bundle._model_path
 if not checkpoint.is_file():
-    raise RuntimeError(f"Demucs checkpoint was not cached: {checkpoint}")
-print(f"READY: torch={torch.__version__}, CUDA={torch.cuda.is_available()}")
-print(f"MODEL_READY: {checkpoint} ({checkpoint.stat().st_size} bytes)")
+    raise RuntimeError(f'Demucs checkpoint was not cached: {checkpoint}')
+print(f'READY: torch={torch.__version__}, CUDA={torch.cuda.is_available()}')
+print(f'MODEL_READY: {checkpoint} ({checkpoint.stat().st_size} bytes)')
 '@
 Assert-NativeSuccess 'Hybrid Demucs model download or cache validation failed.'
