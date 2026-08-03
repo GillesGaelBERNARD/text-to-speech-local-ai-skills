@@ -1,0 +1,71 @@
+{
+  "asr_model": "Systran/faster-whisper-medium (local cached snapshot)",
+  "results": [
+    {
+      "case": "neutral",
+      "backend": "baseline",
+      "prompt_words": 37,
+      "transcript_words": 35,
+      "word_errors": 3,
+      "wer": 0.08108108108108109,
+      "language_probability": 1,
+      "transcript": "All right, soldier. Here's the plan. Take one careful step, check the result, and then move again. No panic, no wasted motion, and absolutely no setting the furniture on fire unless the furniture starts it.",
+      "pcm_sha256": "e3c759ac1efbd04332f259b07dbb041c97ee9788e18aa74c14ac48e2308a4338"
+    },
+    {
+      "case": "neutral",
+      "backend": "optimized",
+      "prompt_words": 37,
+      "transcript_words": 38,
+      "word_errors": 2,
+      "wer": 0.05405405405405406,
+      "language_probability": 1,
+      "transcript": "All right soldier Here is the plan. We take one careful step check the result and then move again no panic no wasted motion and Absolutely, you know setting the furniture on fire unless the furniture starts it",
+      "pcm_sha256": "9bc8c14e4429622542abe464143a40c83cd173e47bbef3f791d7d264841decb9"
+    },
+    {
+      "case": "expressive",
+      "backend": "baseline",
+      "prompt_words": 47,
+      "transcript_words": 47,
+      "word_errors": 0,
+      "wer": 0.0,
+      "language_probability": 1,
+      "transcript": "Wait, that was your plan? Charge through the front door, shout surprise, and hope nobody notices the enormous flaming axe? Gods, I cannot even pretend that is sensible. It is ridiculous. It is reckless. And, somehow, I absolutely love it. Come on, then. Try to keep up.",
+      "pcm_sha256": "72e479e39dc5d1dd2d7fe8a24af853d3b704d6c86f81331a4b97099e6b24a4f7"
+    },
+    {
+      "case": "expressive",
+      "backend": "optimized",
+      "prompt_words": 47,
+      "transcript_words": 46,
+      "word_errors": 2,
+      "wer": 0.0425531914893617,
+      "language_probability": 1,
+      "transcript": "Wait, that was your plan? Charge through the front door, shout surprise, and hope nobody notices the enormous flaming axe. Gods, I cannot even pretend that is sensible. It is ridiculous. It is reckless. And somehow, I absolutely love it. C'mon then. Try to keep up.",
+      "pcm_sha256": "d9050b4b3f6f59683986fb36ebc391b2b3d5cf8a70e12c74456cc29f81e7802c"
+    },
+    {
+      "case": "long",
+      "backend": "baseline",
+      "prompt_words": 123,
+      "transcript_words": 123,
+      "word_errors": 4,
+      "wer": 0.032520325203252036,
+      "language_probability": 1,
+      "transcript": "Listen, here's the thing about impossible jobs. Everyone stares at the mountain and decides the summit is too far away. I look for the first-hand hold, then the second. Then I keep climbing until the mountain gets embarrassed and gives up. That does not mean charging ahead without thinking. It means choosing a direction, testing your footing, and refusing to let one bad step become the whole story. If the plan breaks, we mend it. If the road bends, we follow it. If a monster appears, well, that part is usually simpler. So take a breath, keep your eyes open, and move with me. We do not need perfect luck. We need courage, a little patience, and enough sense to bring snacks.",
+      "pcm_sha256": "5049f4d320110348ad77ac50e5088d0a269acadcfdf8aec49e8058c641a3a81b"
+    },
+    {
+      "case": "long",
+      "backend": "optimized",
+      "prompt_words": 123,
+      "transcript_words": 123,
+      "word_errors": 5,
+      "wer": 0.04065040650406504,
+      "language_probability": 1,
+      "transcript": "Listen, here's the thing about impossible jobs. Everyone stares at the mountain and decides the summit is too far away. I look for the first-hand hole, then the second. Then I keep climbing until the mountain gets embarrassed and gives up. That does not mean charging ahead without thinking. It means choosing a direction, testing your footing, and refusing to let one bad step become the whole story. If the plan breaks, we mend it. If the road bends, we follow it. If a monster appears, well, that part is usually simpler. So take a breath, keep your eyes open, and move with me. We do not need perfect luck. We need courage, a little patience, and a sense to bring snacks.",
+      "pcm_sha256": "3afc1028784113a18cf1a13b45b972002d636515a710ab29d747dfeed3d2a916"
+    }
+  ]
+}

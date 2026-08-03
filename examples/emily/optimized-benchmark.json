@@ -1,0 +1,155 @@
+{
+  "environment": {
+    "os": "Windows 11",
+    "cpu": "AMD Ryzen 9 5900HS",
+    "gpu": "NVIDIA RTX 3050 Ti Laptop 4 GB",
+    "ram_gb": 32,
+    "condition": "one fresh process per case; no resident model between cases"
+  },
+  "backend": "native Chatterbox Turbo Q8",
+  "runs": [
+    {
+      "case": "neutral",
+      "complexity": "neutral voice identity",
+      "prompt_chars": 210,
+      "wall_seconds": 8.709971700000096,
+      "time_to_first_delivered_bytes_seconds": 8.709971700000096,
+      "audio_seconds": 12.32,
+      "cold_rtf": 0.7069782224026052,
+      "cold_realtime_x": 1.414470726695916,
+      "file_bytes": 138203,
+      "output": "examples/emily/benchmarks/neutral_chatterbox_optimized.mp3",
+      "pre_idle_wait_seconds": 1.247777300000962,
+      "release_wait_seconds": 1.2241272999999637,
+      "idle_gpu_memory_before_mb": 9.0,
+      "idle_gpu_memory_after_mb": 9.0,
+      "resources": {
+        "samples": 33,
+        "cpu_system_avg_percent": 25.993939393939396,
+        "cpu_system_max_percent": 58.7,
+        "gpu_avg_percent": 40.39393939393939,
+        "gpu_max_percent": 86.0,
+        "gpu_memory_max_mb": 1572.0,
+        "gpu_power_avg_w": 17.87757575757576,
+        "gpu_power_max_w": 24.32,
+        "gpu_temperature_max_c": 66.0,
+        "gpu_clock_avg_mhz": 703.1818181818181
+      },
+      "quality": {
+        "audio_seconds": 12.32,
+        "sample_rate": 24000,
+        "peak": 0.37880370020866394,
+        "rms": 0.04846714437007904,
+        "clipped_percent": 0.0,
+        "finite": true,
+        "note": "signal checks passed; compare identity, expression, and continuity by ear"
+      }
+    },
+    {
+      "case": "expressive",
+      "complexity": "gasp, chuckle, and laugh tags",
+      "prompt_chars": 294,
+      "wall_seconds": 13.405440500000623,
+      "time_to_first_delivered_bytes_seconds": 13.405399000001125,
+      "audio_seconds": 20.64,
+      "cold_rtf": 0.6494883963178596,
+      "cold_realtime_x": 1.539673388576753,
+      "file_bytes": 224459,
+      "output": "examples/emily/benchmarks/expressive_chatterbox_optimized.mp3",
+      "pre_idle_wait_seconds": 1.2119818000010127,
+      "release_wait_seconds": 1.2208497999999963,
+      "idle_gpu_memory_before_mb": 9.0,
+      "idle_gpu_memory_after_mb": 9.0,
+      "resources": {
+        "samples": 51,
+        "cpu_system_avg_percent": 25.727450980392156,
+        "cpu_system_max_percent": 53.0,
+        "gpu_avg_percent": 60.98039215686274,
+        "gpu_max_percent": 100.0,
+        "gpu_memory_max_mb": 1584.0,
+        "gpu_power_avg_w": 20.85666666666667,
+        "gpu_power_max_w": 29.54,
+        "gpu_temperature_max_c": 68.0,
+        "gpu_clock_avg_mhz": 704.1176470588235
+      },
+      "quality": {
+        "audio_seconds": 20.64,
+        "sample_rate": 24000,
+        "peak": 0.6478812098503113,
+        "rms": 0.04965106025338173,
+        "clipped_percent": 0.0,
+        "finite": true,
+        "note": "signal checks passed; compare identity, expression, and continuity by ear"
+      }
+    },
+    {
+      "case": "long",
+      "complexity": "long-form continuity",
+      "prompt_chars": 680,
+      "wall_seconds": 24.644839000000502,
+      "time_to_first_delivered_bytes_seconds": 24.644839000000502,
+      "audio_seconds": 42.36,
+      "cold_rtf": 0.5817950661001063,
+      "cold_realtime_x": 1.7188182888920125,
+      "file_bytes": 468011,
+      "output": "examples/emily/benchmarks/long_chatterbox_optimized.mp3",
+      "pre_idle_wait_seconds": 1.21919539999908,
+      "release_wait_seconds": 1.1994942000001174,
+      "idle_gpu_memory_before_mb": 9.0,
+      "idle_gpu_memory_after_mb": 9.0,
+      "resources": {
+        "samples": 93,
+        "cpu_system_avg_percent": 22.013978494623654,
+        "cpu_system_max_percent": 59.2,
+        "gpu_avg_percent": 52.01075268817204,
+        "gpu_max_percent": 95.0,
+        "gpu_memory_max_mb": 1594.0,
+        "gpu_power_avg_w": 20.56290322580645,
+        "gpu_power_max_w": 28.28,
+        "gpu_temperature_max_c": 70.0,
+        "gpu_clock_avg_mhz": 723.7096774193549
+      },
+      "quality": {
+        "audio_seconds": 42.36,
+        "sample_rate": 24000,
+        "peak": 0.35377830266952515,
+        "rms": 0.044348906725645065,
+        "clipped_percent": 0.0,
+        "finite": true,
+        "note": "signal checks passed; compare identity, expression, and continuity by ear"
+      }
+    }
+  ],
+  "summary": {
+    "tasks": 3,
+    "total_wall_seconds": 46.76025120000122,
+    "total_audio_seconds": 75.32,
+    "aggregate_cold_realtime_x": 1.6107697898765356,
+    "peak_gpu_memory_mb": 1594.0,
+    "total_file_bytes": 830673
+  },
+  "streaming_probe": {
+    "case": "neutral",
+    "condition": "separate cold process; raw 24 kHz mono s16le PCM",
+    "cold_ttfa_seconds": 2.5603946999999607,
+    "wall_seconds": 8.53191759999936,
+    "audio_seconds": 12.40625,
+    "raw_pcm_bytes": 595500,
+    "pre_idle_wait_seconds": 1.2418667000001733,
+    "release_wait_seconds": 1.7915486000001692,
+    "idle_gpu_memory_before_mb": 9.0,
+    "idle_gpu_memory_after_mb": 9.0,
+    "resources": {
+      "samples": 32,
+      "cpu_system_avg_percent": 21.93125,
+      "cpu_system_max_percent": 52.9,
+      "gpu_avg_percent": 47.125,
+      "gpu_max_percent": 100.0,
+      "gpu_memory_max_mb": 1572.0,
+      "gpu_power_avg_w": 19.011875,
+      "gpu_power_max_w": 25.03,
+      "gpu_temperature_max_c": 70.0,
+      "gpu_clock_avg_mhz": 685.78125
+    }
+  }
+}

@@ -10,7 +10,12 @@ param(
     [ValidateSet('pocket', 'chatterbox', 'all')]
     [string]$Engine = 'all',
 
-    [switch]$ConfirmVoiceRights
+    [ValidateSet('auto', 'cuda', 'cpu')]
+    [string]$Device = 'auto',
+
+    [switch]$ConfirmVoiceRights,
+
+    [switch]$Force
 )
 
 $ErrorActionPreference = 'Stop'
@@ -38,8 +43,10 @@ if (-not $safeName) {
 $speakScript = Join-Path $PSScriptRoot 'speak.ps1'
 
 if ($Engine -in @('pocket', 'all')) {
-    $pocketState = Join-Path $outputPath "$safeName.pocket.safetensors"
-    & $speakScript --engine pocket --prepare-voice --reference $referencePath --voice-state $pocketState --confirm-voice-rights
+    $pocketState = Join-Path $outputPath "$safeName.pocket.json"
+    $pocketArguments = @('--engine', 'pocket', '--prepare-voice', '--reference', $referencePath, '--voice-state', $pocketState, '--confirm-voice-rights')
+    if ($Force) { $pocketArguments += '--force' }
+    & $speakScript @pocketArguments
     if ($LASTEXITCODE -ne 0) {
         throw 'Pocket voice-state preparation failed.'
     }
@@ -47,8 +54,25 @@ if ($Engine -in @('pocket', 'all')) {
 }
 
 if ($Engine -in @('chatterbox', 'all')) {
-    $chatterboxState = Join-Path $outputPath "$safeName.chatterbox.pt"
-    & $speakScript --engine chatterbox --prepare-voice --reference $referencePath --voice-state $chatterboxState --confirm-voice-rights
+    $bakerPython = Join-Path $env:USERPROFILE '.codex\runtimes\chatterbox-turbo\voice-baker\.venv\Scripts\python.exe'
+    $sharedBakerPython = Join-Path $env:USERPROFILE '.codex\runtimes\chatterbox-turbo\.venv\Scripts\python.exe'
+    $sharedPackages = Join-Path $env:USERPROFILE '.codex\runtimes\chatterbox-turbo\.venv\Lib\site-packages'
+    $hasCompatibleSharedBaker = (
+        (Test-Path -LiteralPath $sharedBakerPython -PathType Leaf) -and
+        (Test-Path -LiteralPath (Join-Path $sharedPackages 'chatterbox') -PathType Container) -and
+        (Test-Path -LiteralPath (Join-Path $sharedPackages 'gguf') -PathType Container)
+    )
+    if (-not (Test-Path -LiteralPath $bakerPython -PathType Leaf) -and -not $hasCompatibleSharedBaker) {
+        Write-Host 'Installing the one-time Chatterbox voice baker...'
+        & (Join-Path $PSScriptRoot 'setup.ps1') -Engine chatterbox -ChatterboxBackend $Device -InstallVoiceBaker
+        if ($LASTEXITCODE -ne 0) {
+            throw 'Chatterbox voice-baker setup failed.'
+        }
+    }
+    $chatterboxState = Join-Path $outputPath "$safeName.chatterbox.gguf"
+    $chatterboxArguments = @('--engine', 'chatterbox', '--prepare-voice', '--reference', $referencePath, '--voice-state', $chatterboxState, '--device', $Device, '--confirm-voice-rights')
+    if ($Force) { $chatterboxArguments += '--force' }
+    & $speakScript @chatterboxArguments
     if ($LASTEXITCODE -ne 0) {
         throw 'Chatterbox conditioning-state preparation failed.'
     }

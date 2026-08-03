@@ -8,6 +8,16 @@ __pycache__/
 *.pt
 *.pth
 *.ckpt
+*.pocket.json
+*.chatterbox.gguf
+
+# Private keys and exported credentials
+*.key
+*.pem
+*.p12
+*.pfx
+*.auth
+secrets.*
 
 # Secrets and local configuration
 .env

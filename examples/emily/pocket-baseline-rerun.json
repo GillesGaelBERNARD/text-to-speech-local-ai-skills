@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "backend": "legacy-python",
+  "conditions": {
+    "os": "Windows 11",
+    "cpu": "AMD Ryzen 9 5900HS (8C/16T)",
+    "gpu": "NVIDIA RTX 3050 Ti Laptop 4 GB (unused by Pocket)",
+    "ram": "32 GB",
+    "isolation": "fresh process per case; no resident TTS between cases",
+    "seed": 593,
+    "lsd_steps": null
+  },
+  "runs": [
+    {
+      "case": "neutral",
+      "complexity": "neutral identity",
+      "backend": "legacy-python",
+      "prompt": "examples/emily/prompts/neutral.txt",
+      "output": "examples\\emily\\benchmarks\\neutral_pocket_baseline_rerun.mp3",
+      "pre_idle_seconds": 0.8333139000023948,
+      "idle_system_cpu_percent": 2.0,
+      "wall_seconds": 11.405105699999694,
+      "file_bytes": 241484,
+      "cold_realtime_x": 1.0521603495529481,
+      "audio": {
+        "audio_seconds": 12.0,
+        "sample_rate": 24000,
+        "peak": 0.4120442569255829,
+        "rms": 0.055694952607154846,
+        "clipped_percent": 0.0,
+        "finite": true
+      },
+      "resources": {
+        "samples": 97,
+        "system_cpu_avg_percent": 23.304123711340207,
+        "system_cpu_max_percent": 44.7,
+        "process_tree_cpu_avg_percent": 125.65670103092785,
+        "process_tree_cpu_max_percent": 229.4,
+        "process_tree_peak_rss_mb": 864.9296875,
+        "first_output_bytes_seconds": 10.790727999999945
+      },
+      "stdout": "Loading Kyutai Pocket TTS on CPU.\nGenerating segment 1/1: All right, soldier. Here is the plan. We take one careful step, check the result, and then move again. No panic, no wasted motion, and absolutely no setting the furniture on fire unless the furniture starts it.\nSUCCESS: <repo>\\examples\\emily\\benchmarks\\neutral_pocket_baseline_rerun.mp3\nDuration: 12.00s | Segments: 1 | Engine: Pocket TTS | Device: CPU\n",
+      "stderr": "",
+      "processes_after": []
+    },
+    {
+      "case": "expressive",
+      "complexity": "expressive wording and punctuation",
+      "backend": "legacy-python",
+      "prompt": "examples/emily/prompts/expressive_pocket.txt",
+      "output": "examples\\emily\\benchmarks\\expressive_pocket_baseline_rerun.mp3",
+      "pre_idle_seconds": 0.819546699996863,
+      "idle_system_cpu_percent": 16.8,
+      "wall_seconds": 13.079478100000415,
+      "file_bytes": 342284,
+      "cold_realtime_x": 1.3028042762653855,
+      "audio": {
+        "audio_seconds": 17.04,
+        "sample_rate": 24000,
+        "peak": 0.47695842385292053,
+        "rms": 0.04946615919470787,
+        "clipped_percent": 0.0,
+        "finite": true
+      },
+      "resources": {
+        "samples": 110,
+        "system_cpu_avg_percent": 14.78,
+        "system_cpu_max_percent": 24.1,
+        "process_tree_cpu_avg_percent": 133.10363636363635,
+        "process_tree_cpu_max_percent": 227.3,
+        "process_tree_peak_rss_mb": 889.32421875,
+        "first_output_bytes_seconds": 12.512896500000352
+      },
+      "stdout": "Loading Kyutai Pocket TTS on CPU.\nGenerating segment 1/1: Wait, that was your plan? Charge through the front door, shout surprise, and hope nobody notices the enormous flaming axe? Gods, I cannot even pretend that is sensible. It is ridiculous. It is reckless. And, somehow, I absolutely love it. Come on, then. Try to keep up!\nSUCCESS: <repo>\\examples\\emily\\benchmarks\\expressive_pocket_baseline_rerun.mp3\nDuration: 17.04s | Segments: 1 | Engine: Pocket TTS | Device: CPU\n",
+      "stderr": "",
+      "processes_after": []
+    },
+    {
+      "case": "long",
+      "complexity": "long-form continuity",
+      "backend": "legacy-python",
+      "prompt": "examples/emily/prompts/long.txt",
+      "output": "examples\\emily\\benchmarks\\long_pocket_baseline_rerun.mp3",
+      "pre_idle_seconds": 0.818453200001386,
+      "idle_system_cpu_percent": 18.0,
+      "wall_seconds": 22.811048700001265,
+      "file_bytes": 821804,
+      "cold_realtime_x": 1.7973746204837011,
+      "audio": {
+        "audio_seconds": 41.0,
+        "sample_rate": 24000,
+        "peak": 0.5778530240058899,
+        "rms": 0.0545121505856514,
+        "clipped_percent": 0.0,
+        "finite": true
+      },
+      "resources": {
+        "samples": 192,
+        "system_cpu_avg_percent": 16.910416666666666,
+        "system_cpu_max_percent": 34.9,
+        "process_tree_cpu_avg_percent": 152.28593750000002,
+        "process_tree_cpu_max_percent": 229.4,
+        "process_tree_peak_rss_mb": 883.7421875,
+        "first_output_bytes_seconds": 22.161795100000745
+      },
+      "stdout": "Loading Kyutai Pocket TTS on CPU.\nGenerating segment 1/3: Listen, here is the thing about impossible jobs. Everyone stares at the mountain and decides the summit is too far away. I look for the first handhold. Then the second. Then I keep climbing until the mountain gets embarrassed and gives up. That does not mean charging ahead without thinking.\nGenerating segment 2/3: It means choosing a direction, testing your footing, and refusing to let one bad step become the whole story. If the plan breaks, we mend it. If the road bends, we follow it. If a monster appears, well, that part is usually simpler. So take a breath, keep your eyes open, and move with me.\nGenerating segment 3/3: We do not need perfect luck. We need courage, a little patience, and enough sense to bring snacks.\nSUCCESS: <repo>\\examples\\emily\\benchmarks\\long_pocket_baseline_rerun.mp3\nDuration: 41.00s | Segments: 3 | Engine: Pocket TTS | Device: CPU\n",
+      "stderr": "",
+      "processes_after": []
+    }
+  ],
+  "aggregate": {
+    "tasks": 3,
+    "total_wall_seconds": 47.295632500001375,
+    "total_audio_seconds": 70.03999999999999,
+    "cold_realtime_x": 1.4808978397740629,
+    "peak_rss_mb": 889.32421875,
+    "total_file_bytes": 1405572
+  }
+}

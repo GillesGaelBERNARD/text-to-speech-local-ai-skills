@@ -1,0 +1,39 @@
+{
+  "prompt": "examples/emily/prompts/neutral.txt",
+  "condition": "fresh process per probe; no resident Pocket service",
+  "results": [
+    {
+      "ttfa_seconds": 5.541986000000179,
+      "stream_wall_seconds": 10.549094199999672,
+      "audio_seconds": 12.4,
+      "backend": "legacy-python",
+      "parent_wall_seconds": 11.239703199997166,
+      "resources": {
+        "samples": 95,
+        "system_cpu_avg_percent": 22.28842105263158,
+        "system_cpu_max_percent": 64.3,
+        "process_tree_cpu_avg_percent": 130.11473684210526,
+        "process_tree_cpu_max_percent": 229.4,
+        "process_tree_peak_rss_mb": 818.2421875,
+        "first_output_bytes_seconds": null
+      }
+    },
+    {
+      "backend": "optimized-native",
+      "ttfa_seconds": 0.9785117999999784,
+      "stream_wall_seconds": 3.4171143999992637,
+      "audio_seconds": 14.24,
+      "pcm_bytes": 683520,
+      "resources": {
+        "samples": 29,
+        "system_cpu_avg_percent": 46.06206896551724,
+        "system_cpu_max_percent": 83.9,
+        "process_tree_cpu_avg_percent": 621.944827586207,
+        "process_tree_cpu_max_percent": 1247.1,
+        "process_tree_peak_rss_mb": 304.34375,
+        "first_output_bytes_seconds": null
+      },
+      "stderr": "  14.24s audio in 2.43s (RTFx: 5.87x)\r\n"
+    }
+  ]
+}
